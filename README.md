@@ -1,4 +1,8 @@
 # The Loh-Down Command Center
+
+[![Walkthrough checks](https://github.com/ColeLohman/loh-down-command-center/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ColeLohman/loh-down-command-center/actions/workflows/tests.yml)
+
+[**Try the interactive walkthrough →**](https://colelohman.github.io/loh-down-command-center/)
 **Cobra Investments · Product design, agent coordination and evaluation**
 
 I built the Command Center because my research lived in too many places. A filing could change an assumption in a spreadsheet, a note I had drafted and a question I wanted to ask management. I wanted a way to follow that one change across the work.
@@ -59,3 +63,15 @@ flowchart TD
 | What changed after review? | Decision records preserve the original context. The Documentarian tracks changes to the platform itself. | A source correction triggers another look. Routine research is not a software release. |
 
 **Scope:** The illustration and example are original to this walkthrough. No brokerage connection, investment execution, live agent, private research or production dashboard is included. The diagram is conceptual, not a deployment map.
+
+## Verify the walkthrough
+
+With Node 22 and npm, run the same checks as CI:
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts @playwright/test@1.61.0
+npx --no-install playwright install chromium
+node --test walkthrough.test.cjs
+```
+
+Two offline Chromium tests exercise the fictional correction, stale review, handoff order, replay and reset at 390 and 1366 pixels. They do not test the private system.
