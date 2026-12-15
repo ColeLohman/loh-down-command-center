@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'">
+<title>The Loh-Down | Command Center</title>
+<link rel="stylesheet" href="style.css">
+<script src="story.js" defer></script>
+</head>
+<body>
+<header><strong><span class="seal">LD</span> Cobra Investments</strong><a href="#design">Agent map &#8595;</a></header>
+<main>
+<section class="intro">
+<div><small>THE LOH-DOWN &nbsp; / &nbsp; PRODUCT CASE STUDY</small>
+<h1>Command Center</h1></div>
+<p>I built a research workspace to answer one question: when a new fact comes in, which conclusions do I need to revisit?</p>
+</section>
+<article aria-label="Interactive example">
+<div class="bar"><small>IDEA LAB &nbsp; / &nbsp; INDUSTRIAL ROBOTICS</small><span>Fictional example</span></div>
+<div class="grid">
+<div class="figure">
+<svg viewBox="0 0 570 370" role="img" aria-label="Illustration of a robotic arm with its camera, motion controls and integration cell labeled.">
+<defs>
+<linearGradient id="steel" x2="0.9" y2="0.4"><stop stop-color="#b4dacf"/><stop offset=".5" stop-color="#648d83"/><stop offset="1" stop-color="#244d45"/></linearGradient>
+<pattern id="mesh" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#88b8a5" opacity=".15"/></pattern>
+<g id="joint" stroke="#bddbc9" fill="#12352f"><circle r="32"/><circle r="25" stroke-dasharray="2 4" stroke-width="4"/><circle r="16" fill="url(#steel)"/><circle r="7"/></g>
+</defs>
+<rect width="570" height="370" fill="url(#mesh)"/>
+<g fill="none" stroke="#88b8a5" opacity=".4"><path d="M63 289 267 216 506 286 295 363Z M63 297 295 371 506 294"/><circle cx="259" cy="174" r="143" stroke-dasharray="4 8"/></g>
+<g stroke="#acd4c4" fill="url(#steel)" stroke-linejoin="round">
+<path d="M153 289V269L226 243 302 266V287L229 314Z"/><path d="M153 269 229 293 302 266M229 293V314" fill="none"/>
+<path d="M181 262V229L206 201H253L277 229V262Q230 288 181 262Z"/>
+<path d="M211 230 131 119 138 76 178 71 258 200Z"/>
+<path d="M211 212 146 110 169 98 237 205Z" fill="#1b413a"/>
+<path d="M143 72 318 51 339 65 345 100 150 125Z"/>
+<path d="M172 84 314 65V82L174 103Z" fill="#23473e"/>
+<path d="M328 56 424 148 416 174 396 182 304 96Z"/>
+<path d="M336 79 403 146" stroke="#203e38" stroke-width="8"/>
+<use href="#joint" x="230" y="213"/><use href="#joint" x="157" y="98"/><use href="#joint" x="319" y="77"/>
+<path d="M385 161V193H427V161Z"/><circle cx="406" cy="160" r="19" fill="#d5ad62"/>
+<path d="M391 195 380 208 391 226M420 195 431 208 420 226" stroke-width="6" fill="none"/>
+<path d="M370 265V242L406 230 443 242V265L406 280Z M370 242 406 255 443 242M406 255V280" fill="#23473e"/>
+</g>
+<g stroke="#edc276" fill="none"><path d="M157 98H70V155M406 160 463 103H538M230 287 181 332H73"/><circle cx="406" cy="160" r="26" class="pulse"/></g>
+<g fill="#f5d698" font-family="monospace" font-size="14"><text x="20" y="174">Motion control</text><text x="431" y="91">Machine vision</text><text x="73" y="351">Integration</text></g>
+</svg>
+<div class="caption"><small>AX-01 &nbsp; / &nbsp; AXIS NINE</small><span>Machine vision supplier</span></div>
+</div>
+<div class="brief">
+<nav aria-label="Research stages"><button>Intake</button><button>Map</button><button>Evaluate</button><button>Review</button></nav>
+<div aria-live="polite"><small id="owner"></small><h2 id="title"></h2><p id="copy"></p>
+<div class="note"><small id="label"></small><p id="detail"></p></div></div>
+<div class="actions"><button id="change" aria-pressed="false">Apply correction</button><button id="next">Next step</button></div>
+</div>
+</div>
+</article>
+<section id="design">
+<small>ARCHITECTURE &nbsp; / &nbsp; LOCAL-FIRST</small>
+<h2>Who checks the work?</h2>
+<p>Select a role or follow the handoffs. Switch sources to see what changes when the pilot count falls from twelve to eight.</p>
+<article class="network" aria-label="Simulated agent handoffs">
+  <div class="bar">
+    <small>AX-01 &nbsp; / &nbsp; AGENT MAP</small>
+    <div class="switch" role="group" aria-label="Source revision">
+      <button id="original">Original · 12</button><button id="revision">Corrected · 8</button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="chart" role="group" aria-label="Select a role to inspect its work">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <ellipse cx="50" cy="45" rx="35" ry="35"/>
+        <ellipse cx="50" cy="45" rx="25" ry="25"/>
+        <path d="M20 13L50 45 80 13M16 45H84M18 77L50 45 82 77M50 45V88"/>
+        <path id="wire"/>
+      </svg>
+    </div>
+    <div class="trace">
+      <div aria-live="polite" aria-atomic="true">
+        <small id="phase"></small>
+        <h2 id="role"></h2>
+        <p id="question"></p>
+        <dl>
+          <dt>Received</dt><dd id="received"></dd>
+          <dt>Returned</dt><dd id="returned"></dd>
+          <dt>Next</dt><dd id="recipient"></dd>
+        </dl>
+      </div>
+      <div class="actions"><button id="previous">← Back</button><button id="forward">Next handoff →</button></div>
+    </div>
+  </div>
+</article>
+<div class="layers">
+<div><b>01 &nbsp; Sources</b><p>Read-only account feeds, filings and research notes arrive with different timestamps. I keep the source date separate from the time a job ran.</p></div>
+<div><b>02 &nbsp; Specialist agents</b><p>Ingestion extracts observations. Idea Lab connects companies and themes. The Council Coordinator routes follow-up questions to the right specialist.</p></div>
+<div><b>03 &nbsp; Evidence checks</b><p>Python checks revisions and review scope. A saved decision records the context at the time, so a later correction can be compared with the original.</p></div>
+<div><b>04 &nbsp; Human review</b><p>The dashboard brings research, models and portfolio context together. I test the outputs, challenge assumptions and retain the final investment decision.</p></div>
+</div>
+</section>
+<section class="writing" aria-labelledby="writing-title">
+  <small>READ ON SUBSTACK</small>
+  <h2 id="writing-title">From The Loh-Down</h2>
+  <div>
+    <a href="https://thelohdown.substack.com/p/ask-my-agent" target="_blank" rel="noopener noreferrer">
+      <small>MAY 2026</small>
+      <h3>Ask My Agent <span aria-hidden="true">↗</span></h3>
+      Why I started building my own investment workspace and what the early Command Center looked like.
+    </a>
+    <a href="https://thelohdown.substack.com/p/a-few-good-agents" target="_blank" rel="noopener noreferrer">
+      <small>SEPTEMBER 2026</small>
+      <h3>A Few Good Agents <span aria-hidden="true">↗</span></h3>
+      How I divided the research work among specialist agents and brought their findings together in the Command Center.
+    </a>
+  </div>
+</section>
+<footer>Designed and directed by Cole &nbsp; / &nbsp; The Loh-Down <span>Offline simulation. No live accounts or agents.</span></footer>
+</main>
+</body></html>
