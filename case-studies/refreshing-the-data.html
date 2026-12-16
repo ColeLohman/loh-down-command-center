@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Difference Between Refreshing a Dashboard and Refreshing the Data | The Loh-Down</title><link rel="stylesheet" href="notes.css"><script src="timeline.js" defer></script></head>
+<body><header><nav><a href="index.html">The Loh-Down <em>/</em> Engineering Notes</a>
+<a href="../index.html">Command Center ↗</a></nav></header>
+<main><article><small>03 / Data integrity</small><h1>The Difference Between Refreshing a Dashboard and Refreshing the Data</h1><p class="deck">What, exactly, happened at 2:00?</p>
+<p>If I open the Command Center at two in the afternoon and it tells me my portfolio was refreshed at two, I’m going to assume we just checked the account.</p>
+<p>It turns out there’s another perfectly good explanation for that timestamp. We may have just finished doing some work on information we already had.</p>
+<p>I want the system to be able to do both of those things. I just don’t want it telling me they’re the same thing.</p>
+<h2>Why I’d want to use old data in the first place</h2>
+<p>Say we improve the way we account for an option premium. I’d like to run that calculation over the transactions we already have. There’s no reason to go back to the brokerage for another copy of the same history just because we changed the math.</p>
+<p>The calculation is new. The account information isn’t. And neither timestamp necessarily tells me when the last trade in an option took place.</p>
+<p>That sounds obvious when you write it out. Getting the software to preserve those distinctions took us more than one pass.</p>
+<h2>The test that made the problem click</h2>
+<p>In November, an automated check showed that processing the same acquisition twice could count as another live read. By December 11, that particular check was passing. A slightly different version was still failing.</p>
+<p>Here’s the sequence from the test, simplified. These are fictional times and labels, not a history of activity in my accounts.</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>What the test supplied</th>
+<th>What I want the system to report</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noon</td>
+<td>A first set of data, labeled A</td>
+<td>Last confirmed read: noon</td>
+</tr>
+<tr>
+<td>1:00</td>
+<td>A new set of data, labeled B</td>
+<td>Last confirmed read: 1:00</td>
+</tr>
+<tr>
+<td>2:00</td>
+<td>A again, this time with a later timestamp</td>
+<td>Last confirmed read: still 1:00</td>
+</tr>
+</tbody>
+</table><figure><figcaption>Try it / Three fictional events</figcaption>
+<div class="timeline"><button aria-pressed="false">12:00 · Read A</button><button aria-pressed="false">1:00 · Read B</button><button aria-pressed="true">2:00 · Replay A</button></div>
+<div class="clocks" aria-live="polite"><div>Processed at<b id="processed">2:00</b></div><div>Last confirmed read<b id="confirmed">1:00</b></div></div>
+<p id="why">A was already seen. Processing it again does not make it a new read.</p></figure>
+<p>The third row is the interesting one. A is newer <strong>according to the clock</strong>. But we’ve seen A before. A test that only asks whether the timestamp moved forward will give you the wrong answer. So will a test that only compares A with the last thing we saw, B.</p>
+<h2>Why not just compare the holdings?</h2>
+<p>I can go a fairly long time without doing anything in an account. If we check it twice and the positions are identical, that doesn’t mean the second check never happened.</p>
+<p>What we need to recognize is the <strong>read</strong>, not just the contents of the account. The current code keeps track of the identifiers it’s already seen and checks the acquisition time against the last confirmed read. Reprocessing old data can still be useful. It just doesn’t get to move that clock.</p>
+<h2>What we verified</h2>
+<p>On December 15 we reran five targeted checks with temporary files. All five passed, including the sequence above. We also checked what happens when the date is missing and when the same read comes back with its timestamp moved backward.</p>
+<p>We didn’t connect to a brokerage for those tests. They tell me how the software handled the evidence we gave it. They don’t tell me whether a particular account is up to date right now, or what timestamp I’d see on every screen.</p>
+<p>If the last confirmed account read was at one and we recalculated the portfolio at two, I’d be perfectly happy seeing both times. If you’re only going to show me one next to my account balance, make it one o’clock.</p>
+<aside>Related public demonstration, not the private implementation:
+<a href="https://github.com/ColeLohman/portfolio-analytics-engine">portfolio-analytics-engine</a></aside>
+<a class="next" href="who-tests-the-tests.html">Next: Test isolation →</a></article></main><footer>Written by Cole · The Loh-Down <a href="https://github.com/ColeLohman/">All six projects ↗</a></footer></body></html>

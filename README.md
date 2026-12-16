@@ -2,6 +2,8 @@
 
 [![Walkthrough checks](https://github.com/ColeLohman/loh-down-command-center/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/ColeLohman/loh-down-command-center/actions/workflows/tests.yml)
 
+[Project map](https://github.com/ColeLohman) · [Engineering Notes](https://colelohman.github.io/loh-down-command-center/case-studies/) · [Release history](CHANGELOG.md)
+
 [**Try the interactive walkthrough →**](https://colelohman.github.io/loh-down-command-center/)
 **Cobra Investments · Product design, agent coordination and evaluation**
 
@@ -75,3 +77,13 @@ node --test walkthrough.test.cjs
 ```
 
 Two offline Chromium tests exercise the fictional correction, stale review, handoff order, replay and reset at 390 and 1366 pixels. They do not test the private system.
+
+## Engineering in practice
+
+[Engineering Notes](https://colelohman.github.io/loh-down-command-center/case-studies/)
+
+- [Who Tests the Tests?](https://colelohman.github.io/loh-down-command-center/case-studies/who-tests-the-tests.html)
+- [I Built a Team of AI Agents. Then I Had to Hire Them a COO.](https://colelohman.github.io/loh-down-command-center/case-studies/agent-coordinator.html)
+- [The Difference Between Refreshing a Dashboard and Refreshing the Data](https://colelohman.github.io/loh-down-command-center/case-studies/refreshing-the-data.html)
+
+These notes describe the private system. This repository uses fictional examples.

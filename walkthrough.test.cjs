@@ -43,3 +43,27 @@ for (const width of [390, 1366]) {
     assert.deepEqual(errors, []);
   });
 }
+
+for (const width of [390, 1366]) {
+  test("Engineering Notes and replay at " + width + "px", async t => {
+    const browser = await chromium.launch();
+    t.after(() => browser.close());
+    const page = await browser.newPage({viewport: {width, height:900}, offline:true});
+    page.setDefaultTimeout(5000);
+    await page.goto(pathToFileURL("index.html").href);
+    await page.getByRole("link", {name:"Engineering Notes"}).click();
+    const index = page.url();
+    assert.equal(await page.locator("a.card").count(), 3);
+    for (let i=0;i<3;i++) {
+      await page.locator("a.card").nth(i).click();
+      assert.equal(await page.locator("article figure").count(), 1);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth), true);
+      if (i < 2) await page.goto(index);
+    }
+    for (const [i,time,last] of [[0,"12:00","12:00"],[1,"1:00","1:00"],[2,"2:00","1:00"]]) {
+      await page.locator(".timeline button").nth(i).click();
+      assert.equal(await page.innerText("#processed"), time);
+      assert.equal(await page.innerText("#confirmed"), last);
+    }
+  });
+}
